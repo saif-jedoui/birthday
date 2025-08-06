@@ -1,118 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Happy Birthday!</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: url('https://www.transparenttextures.com/patterns/hearts.png') repeat;
-      background-color: #fff0f5;
-      margin: 0;
-      padding: 0;
-      text-align: center;
-    }
-
-    header {
-      background-color: #ff69b4;
-      color: white;
-      padding: 1em 0;
-    }
-
-    h1 {
-      margin: 0;
-    }
-
-    #countdown {
-      font-size: 1.5em;
-      margin: 20px;
-      color: #ff1493;
-    }
-
-    audio {
-      display: none;
-    }
-
-    .scroll-section {
-      overflow-x: auto;
-      white-space: nowrap;
-      padding: 20px 10px;
-    }
-
-    .scroll-section h2 {
-      color: #d63384;
-      margin-bottom: 10px;
-    }
-
-    .scroll-content {
-      display: inline-flex;
-      gap: 20px;
-    }
-
-    .scroll-content img,
-    .scroll-content video {
-      width: 300px;
-      height: auto;
-      border-radius: 10px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.2);
-      flex-shrink: 0;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Bannouti Youtii ❤️</title>
+<link rel="stylesheet" href="bd.css">
 </head>
 <body>
-
-  <header>
-    <h1>🎉 Happy Birthday, Bannouti Youtii! 🎉</h1>
-  </header>
-
-  <section id="countdown"></section>
-
-  <audio autoplay loop>
-    <source src="birthday_song.mp3" type="audio/mpeg" />
-    Your browser does not support the audio element.
-  </audio>
-
-  <section class="scroll-section">
-    <h2>Our Memories</h2>
-    <div class="scroll-content">
-      <img src="image1.jpg" alt="Memory 1">
-      <img src="image2.jpg" alt="Memory 2">
-      <img src="image3.jpg" alt="Memory 3">
-      <img src="image4.jpg" alt="Memory 4">
-      <img src="image5.jpg" alt="Memory 5">
-      <img src="image6.jpg" alt="Memory 6">
-      <img src="image7.jpg" alt="Memory 7">
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="entrance-screen" id="entranceScreen">
+        <div class="entrance-content">
+            <h1 class="entrance-title">For You, My Love ❤️</h1>
+            <button class="entrance-button" onclick="revealSurprise()">For Your Birthday Honey</button>
+        </div>
     </div>
-  </section>
 
-  <section class="scroll-section">
-    <h2>Special Moments</h2>
-    <div class="scroll-content">
-      <video src="video1.mp4" controls></video>
-      <video src="video2.mp4" controls></video>
+    <!-- Album Modal -->
+    <div class="album-modal" id="albumModal">
+        <div class="album-content">
+            <button class="close-album" onclick="closeAlbum()">&times;</button>
+            <div class="album-header">
+                <h2 class="album-title">Your Special Album 📸❤️</h2>
+                <p style="color: #666; font-style: italic;">Nos plus beaux souvenirs ensemble</p>
+            </div>
+            <div class="album-grid">
+                <div class="album-photo">
+                    <div class="album-photo-placeholder"><img class="p1" src="image1.jpg"></div>
+                    <div class="album-caption">the first kid of mahmoud et ines and grandchild of mamie hedia and ridha(source de bonheur ❤️❤️)</div>
+                </div>
+                <div class="album-photo">
+                    <div class="album-photo-placeholder"><img class="p1" src="image2.JPG"></div>
+                    <div class="album-caption">picture of youtii with mamie when she was at makteb (a3333333 nhbek cuteee petite ange)</div>
+                </div>
+                <div class="album-photo">
+                    <div class="album-photo-placeholder"><img class="p1" src="image3.jpg"></div>
+                    <div class="album-caption">youtiiii hzina khtr sifotha mch f hyeetha my sexyyyyy girl
+                    </div>
+                </div>
+                <div class="album-photo">
+                    <div class="album-photo-placeholder"><img class="p4" src="image4.jpg"></div>
+                    <div class="album-caption">aweeeel taswira maa baadhna bannoutii youtii</div>
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <script>
-    const relationshipStart = new Date("2025-02-24T00:00:00");
+    <div class="container" id="mainContent" style="display: none;">
+        <div class="header">
+            <h1 class="name-title">Bannouti Youtii</h1>
+            <p class="subtitle">Une page spéciale pour toi ❤️</p>
+        </div>
 
-    function updateCountdown() {
-      const now = new Date();
-      const diff = now - relationshipStart;
+        <div class="main-message">
+            <div class="message-text">
+                Joyeux anniversaire yayoutii nhbek barcha iineya ❤️❤️
+            </div>
+        </div>
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+        <div class="media-section">
+            <div class="media-card">
+                <div class="photo-slideshow">
+                    <img class="slideshow-image active" src="image1.jpg" alt="Our Memory 1" onerror="this.style.display='none'">
+                    <img class="slideshow-image" src="image2.jpg" alt="Our Memory 2" onerror="this.style.display='none'">
+                    <img class="slideshow-image" src="image3.jpg" alt="Our Memory 3" onerror="this.style.display='none'">
+                    <img class="slideshow-image" src="image4.jpg" alt="Our Memory 4" onerror="this.style.display='none'">
+                    <div class="slideshow-fallback">
+                        📸 Tes photos préférées
+                    </div>
+                </div>
+                <p>Tous nos souvenirs ensemble</p>
+            </div>
 
-      document.getElementById("countdown").innerText =
-        `We've been together for ${days} days, ${hours} hours, ${minutes} minutes, and ${seconds} seconds ❤️`;
-    }
+            <div class="media-card">
+                <div class="video-slideshow">
+                    <video class="slideshow-video active" src="video1.mp4" muted loop onerror="this.style.display='none'"></video>
+                    <video class="slideshow-video" src="video2.mp4" muted loop onerror="this.style.display='none'"></video>
+                    <video class="slideshow-video" src="video3.mp4" muted loop onerror="this.style.display='none'"></video>
+                    <div class="slideshow-fallback video-fallback">
+                        🎬 Vidéos spéciales
+                    </div>
+                </div>
+                <p>Nos moments magiques</p>
+            </div>
+        </div>
 
-    setInterval(updateCountdown, 1000);
-    updateCountdown();
-  </script>
+        <div class="music-controls">
+            <div class="music-title">🎵 Riptide by Vance Joy - Pour toi ❤️</div>
+            <audio id="riptideAudio" preload="auto">
+                <source src="Vance Joy - Riptide (Lyrics).mp3" type="audio/mpeg">
+                <source src="Vance Joy - Riptide (Lyrics).wav" type="audio/wav">
+                Your browser does not support the audio element.
+            </audio>
+            <button class="play-button" onclick="toggleMusic()">▶️ Play Our Song</button>
+            <button class="album-button" onclick="openAlbum()">📸 View Our Album</button>
+            <p style="margin-top: 15px; color: #e91e63; font-style: italic; font-size: 1.1rem;">
+                Click our special song or view your album ❤️
+            </p>
+        </div>
+    </div>
 
+<script src="bd2.js"></script>
 </body>
 </html>
