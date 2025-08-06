@@ -1,18 +1,42 @@
-        function revealSurprise() {
-            const entranceScreen = document.getElementById('entranceScreen');
-            const mainContent = document.getElementById('mainContent');
-            
-            // Fade out entrance screen
-            entranceScreen.style.animation = 'fadeOut 1s ease-out forwards';
-            
-            setTimeout(() => {
-                entranceScreen.style.display = 'none';
-                mainContent.style.display = 'block';
-                mainContent.style.animation = 'fadeIn 1.5s ease-out';
-            }, 1000);
-        }
+        function startPhotoSlideshow() {
+    const images = document.querySelectorAll('.photo-slideshow .slideshow-image');
+    let current = 0;
+    setInterval(() => {
+        images[current].classList.remove('active');
+        current = (current + 1) % images.length;
+        images[current].classList.add('active');
+    }, 2500);
+}
 
-        // Album functions
+// Video slideshow
+function startVideoSlideshow() {
+    const videos = document.querySelectorAll('.video-slideshow .slideshow-video');
+    let current = 0;
+    setInterval(() => {
+        videos[current].classList.remove('active');
+        videos[current].pause();
+        current = (current + 1) % videos.length;
+        videos[current].classList.add('active');
+        videos[current].currentTime = 0;
+        videos[current].play();
+    }, 5000);
+}
+
+// Start slideshows when main content is revealed
+function revealSurprise() {
+    const entranceScreen = document.getElementById('entranceScreen');
+    const mainContent = document.getElementById('mainContent');
+    entranceScreen.style.animation = 'fadeOut 1s ease-out forwards';
+    setTimeout(() => {
+        entranceScreen.style.display = 'none';
+        mainContent.style.display = 'block';
+        mainContent.style.animation = 'fadeIn 1.5s ease-out';
+        startPhotoSlideshow();
+        startVideoSlideshow();
+    }, 1000);
+}
+
+    // Album functions
         function openAlbum() {
             const albumModal = document.getElementById('albumModal');
             albumModal.style.display = 'flex';
@@ -76,7 +100,7 @@
                 button.innerHTML = '⏸️ Pause la musique';
                 button.style.background = 'linear-gradient(45deg, #28a745, #20c997)';
                 isPlaying = true;
-                
+                new Audio('birthday_song.mp3').play();
                 // Here you would add actual audio functionality
                 console.log('Playing Riptide...');
             } else {
