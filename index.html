@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday!</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('https://www.transparenttextures.com/patterns/hearts.png') repeat;
+      background-color: #fff0f5;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #ff69b4;
+      color: white;
+      padding: 1em 0;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    #countdown {
+      font-size: 1.5em;
+      margin: 20px;
+      color: #ff1493;
+    }
+
+    audio {
+      display: none;
+    }
+
+    .scroll-section {
+      overflow-x: auto;
+      white-space: nowrap;
+      padding: 20px 10px;
+    }
+
+    .scroll-section h2 {
+      color: #d63384;
+      margin-bottom: 10px;
+    }
+
+    .scroll-content {
+      display: inline-flex;
+      gap: 20px;
+    }
+
+    .scroll-content img,
+    .scroll-content video {
+      width: 300px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🎉 Happy Birthday, Bannouti Youtii! 🎉</h1>
+  </header>
+
+  <section id="countdown"></section>
+
+  <audio autoplay loop>
+    <source src="birthday_song.mp3" type="audio/mpeg" />
+    Your browser does not support the audio element.
+  </audio>
+
+  <section class="scroll-section">
+    <h2>Our Memories</h2>
+    <div class="scroll-content">
+      <img src="image1.jpg" alt="Memory 1">
+      <img src="image2.jpg" alt="Memory 2">
+      <img src="image3.jpg" alt="Memory 3">
+      <img src="image4.jpg" alt="Memory 4">
+      <img src="image5.jpg" alt="Memory 5">
+      <img src="image6.jpg" alt="Memory 6">
+      <img src="image7.jpg" alt="Memory 7">
+    </div>
+  </section>
+
+  <section class="scroll-section">
+    <h2>Special Moments</h2>
+    <div class="scroll-content">
+      <video src="video1.mp4" controls></video>
+      <video src="video2.mp4" controls></video>
+    </div>
+  </section>
+
+  <script>
+    const relationshipStart = new Date("2025-02-24T00:00:00");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = now - relationshipStart;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").innerText =
+        `We've been together for ${days} days, ${hours} hours, ${minutes} minutes, and ${seconds} seconds ❤️`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
